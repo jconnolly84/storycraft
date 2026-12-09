@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoryCraft – free interactive story maker</title>
+  <meta name="description" content="StoryCraft: make choose-your-path stories in your browser, with pictures, videos, sounds, items to collect and locked choices. Opens Twine stories. Nothing to install.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#1f8a5b">
+</head>
+<body>
+  <header id="topbar">
+    <span id="brand"><img src="./favicon.svg" alt="" width="28" height="28"><strong>StoryCraft</strong></span>
+    <input id="title" type="text" aria-label="Story name" title="Story name (used for file names)" spellcheck="true" maxlength="80">
+    <span class="spacer"></span>
+    <button id="btn-new" type="button">New / open</button>
+    <button id="btn-save" type="button" title="Downloads your story file (.storycraft) to keep and open again (Ctrl+S)">Save story</button>
+    <button id="btn-play" type="button" class="primary" title="Try your story (P plays from the selected passage)">▶ Play</button>
+    <details id="exports" class="menu">
+      <summary>Export</summary>
+      <div class="menu-pop">
+        <button type="button" data-export="zip"><b>Playable story (.zip)</b><small>A folder with index.html: open it, or put it on a website</small></button>
+        <button type="button" data-export="html"><b>One HTML file</b><small>Everything in one file, handy for handing in</small></button>
+        <button type="button" data-export="twee"><b>Twine (.twee)</b><small>Open it in Twine 2 (words, choices, items and locks)</small></button>
+      </div>
+    </details>
+    <span id="status" role="status" aria-live="polite"></span>
+    <span id="kept" title="StoryCraft keeps a copy in this browser in case it closes. Use Save story to keep a file."></span>
+    <button id="btn-undo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+    <button id="btn-redo" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+    <details id="help" class="menu">
+      <summary>Help</summary>
+      <div class="menu-pop wide" id="help-content"></div>
+    </details>
+    <details id="recovery" class="menu">
+      <summary>Recovery</summary>
+      <div class="menu-pop wide" id="recovery-content"></div>
+    </details>
+    <button id="btn-full" type="button">Full screen</button>
+  </header>
+
+  <div id="app">
+    <nav id="tabs" role="tablist" aria-label="Story parts"></nav>
+    <section id="drawer" aria-label="Story parts"></section>
+    <main id="stage">
+      <div id="map" aria-label="Story map"></div>
+      <div id="zoom" aria-label="Zoom">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="fit" id="zoom-label" title="Fit the story on screen">100%</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </div>
+      <div id="maphint">Double-click to add a passage · drag a card’s <b>+</b> onto another card to add a choice · drag the background to move around</div>
+    </main>
+    <aside id="props" aria-label="The selected passage"></aside>
+  </div>
+
+  <dialog id="welcome" aria-labelledby="welcome-title"></dialog>
+  <dialog id="play" aria-labelledby="play-title">
+    <div class="playbar"><b id="play-title">Testing</b><span class="spacer"></span><span class="tip">Players won’t see this bar</span><button type="button" onclick="this.closest('dialog').close()">Close (Esc)</button></div>
+    <iframe title="Your story" allow="autoplay; fullscreen"></iframe>
+  </dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <input id="file-story" type="file" accept=".storycraft,.zip,.twee,.tw,.html,.htm,application/zip,text/html" hidden>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
