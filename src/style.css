@@ -252,3 +252,12 @@ dialog::backdrop { background: #1b1b1fa0; }
   #maphint { display: none; }
   .wgrid { grid-template-columns: 1fr; }
 }
+
+/* Tutorials drop-down (public/tutorials-menu.js + public/tutorials.json) */
+#tutorial-videos > summary { color: #fde68a; font-weight: 600; }
+#tutorial-videos ul { list-style: none; margin: 0; padding: 0; }
+#tutorial-videos li { margin: 0; }
+#tutorial-videos li a { display: block; padding: 7px 6px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+#tutorial-videos li a:hover, #tutorial-videos li a:focus-visible { background: var(--soft); }
+#tutorial-videos small { color: var(--muted); }
+#tutorial-videos .tut-all a { font-weight: 600; border-bottom: 0; color: var(--acc); }

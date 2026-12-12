@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./tutorials-menu.js" defer></script>
   <meta name="theme-color" content="#1f8a5b">
 </head>
 <body>
@@ -30,6 +31,14 @@
     <span id="kept" title="StoryCraft keeps a copy in this browser in case it closes. Use Save story to keep a file."></span>
     <button id="btn-undo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
     <button id="btn-redo" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+    <details id="tutorial-videos" class="menu">
+      <summary title="Video guides for each step">Tutorials &#9662;</summary>
+      <div class="menu-pop wide tut-panel">
+        <p>Video guides open in a new tab, so you can watch, pause and do each step here.</p>
+        <p role="status" aria-live="polite">Loading tutorials…</p>
+        <ul></ul>
+      </div>
+    </details>
     <details id="help" class="menu">
       <summary>Help</summary>
       <div class="menu-pop wide" id="help-content"></div>
